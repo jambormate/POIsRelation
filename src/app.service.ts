@@ -5,11 +5,15 @@ import { PrismaService } from './prisma/prisma.service.js';
 export class AppService {
   constructor (private readonly db: PrismaService){}
 
-  getTowns(TownId: number) {
+  getTowns() {
+    return this.db.town.findMany(
+    );
+  }
+
+  getTownsSpecific(id: number) {
     return this.db.town.findUnique({
-      where: {
-        id: TownId
-      }
+      where: { id },
+      include: { pois: true },
     });
   }
 
