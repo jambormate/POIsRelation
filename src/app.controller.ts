@@ -1,4 +1,4 @@
-import { Controller, Get, Render } from '@nestjs/common';
+import { Controller, Get, Param, Render } from '@nestjs/common';
 import { AppService } from './app.service.js';
 
 @Controller()
@@ -11,5 +11,12 @@ export class AppController {
     return {
       title: 'My First NestJS App'
     }
+  }
+
+  @Get('/towns')
+  getTowns(
+    @Param('id') TownId: string,
+  ){
+    return this.appService.getTowns(Number(TownId));
   }
 }
