@@ -1,4 +1,4 @@
-import { Controller, Get, Param, ParseIntPipe, Render } from '@nestjs/common';
+import { Controller, Get, Param, Render } from '@nestjs/common';
 import { AppService } from './app.service.js';
 
 @Controller()
@@ -18,8 +18,14 @@ export class AppController {
     return this.appService.getTowns();
   }
 
-  @Get('towns/:id')
+  @Get('/towns/:id')
   getTownsSpecific(@Param('id') id: string) {
-  return this.appService.getTownsSpecific(Number(id));
-}
+  return this.appService.getTownsSpecific(Number(id))
+  };
+
+  @Get('/poitypes')
+  getPoiTypes(){
+    return this.appService.getPoiTypes()
+  }
+
 }

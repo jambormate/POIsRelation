@@ -3,6 +3,7 @@ import { PrismaService } from './prisma/prisma.service.js';
 
 @Injectable()
 export class AppService {
+
   constructor (private readonly db: PrismaService){}
 
   getTowns() {
@@ -15,6 +16,10 @@ export class AppService {
       where: { id },
       include: { pois: true },
     });
+  }
+
+    getPoiTypes() {
+    return this.db.poiType.findMany()
   }
 
   getHello(): string {
