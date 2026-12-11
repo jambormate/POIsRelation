@@ -1,9 +1,9 @@
-import { IsNumber, IsPositive, IsString, Min } from "class-validator";
+import { IsNumber, IsPositive, IsString, MinLength } from "class-validator";
 
 export class CreateTownDto {
 
     @IsString()
-    @Min(2)
+    @MinLength(2)
     name: string;
 
     @IsNumber()

@@ -1,7 +1,7 @@
-import { IsString, Min } from "class-validator";
+import { IsString, MinLength } from "class-validator";
 
 export class CreatePoitypeDto {
     @IsString()
-    @Min(2)
+    @MinLength(2)
     type: string
 }
